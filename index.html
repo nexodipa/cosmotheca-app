@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#090a1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Cosmotheca" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237c6bff'/%3E%3Cstop offset='100%25' stop-color='%23c97bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230d0c24'/%3E%3Ccircle cx='16' cy='16' r='11.5' fill='none' stroke='url(%23g)' stroke-width='1.3'/%3E%3Cpath d='M18.6 9.6 A6.8 6.8 0 1 0 21.8 20.6 A5.6 5.6 0 1 1 18.6 9.6 Z' fill='%23f7f8ff'/%3E%3Cpath d='M20 9 L20.9 11.7 L23.6 12.6 L20.9 13.5 L20 16.2 L19.1 13.5 L16.4 12.6 L19.1 11.7 Z' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <title>Cosmotheca — Observatorio Celeste &amp; Oráculo 3D</title>
+  <meta name="description" content="Cosmotheca: observatorio 3D y oráculo celeste offline que unifica astronomía científica IAU, astrología helenística, Jyotish védico, BaZi chino, cosmología maya, cosmovisión andina, Tarot arquetípico e I-Ching." />
+  <script type="module" crossorigin src="./assets/index-DRoE0AvV.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/grimoire-lore-Pr7jbL18.js">
+  <link rel="modulepreload" crossorigin href="./assets/synastry-pro-BoB6na4D.js">
+  <link rel="modulepreload" crossorigin href="./assets/human-design-DL3ZS8Bc.js">
+  <link rel="modulepreload" crossorigin href="./assets/predictive-pro-DKWNOyLl.js">
+  <link rel="modulepreload" crossorigin href="./assets/studio-pro-Dpmk3z9s.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-563H9SiM.css">
+</head>
+<body>
+  <!-- Animated Brand Opening Splash Veil -->
+  <div id="cosmo-splash" class="cosmo-splash" role="status" aria-label="Cosmotheca" style="background:#090a1a">
+    <div class="cosmo-splash-inner">
+      <div class="cosmo-splash-crest" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="108" height="108" fill="none">
+          <defs>
+            <linearGradient id="splashNebGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7c6bff"/>
+              <stop offset="52%" stop-color="#c97bff"/>
+              <stop offset="100%" stop-color="#f3d58d"/>
+            </linearGradient>
+          </defs>
+          <circle class="splash-ring-outer" cx="60" cy="60" r="52" stroke="url(#splashNebGrad)" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 5"/>
+          <ellipse class="splash-ring-orbit" cx="60" cy="60" rx="46" ry="18" transform="rotate(-24 60 60)" stroke="url(#splashNebGrad)" stroke-opacity="0.7" stroke-width="1.25"/>
+          <circle cx="60" cy="60" r="34" stroke="url(#splashNebGrad)" stroke-opacity="0.28" stroke-width="1"/>
+          <path d="M67 36 A25 25 0 1 0 80 78 A20.5 20.5 0 1 1 67 36 Z" fill="#f7f8ff"/>
+          <path class="splash-star" d="M74 33 L77 43 L87 46 L77 49 L74 59 L71 49 L61 46 L71 43 Z" fill="url(#splashNebGrad)"/>
+          <circle cx="34" cy="36" r="2" fill="#f3d58d"/>
+          <circle cx="88" cy="82" r="1.6" fill="#a89bff"/>
+        </svg>
+      </div>
+      <div class="cosmo-splash-title">COSMOTHECA</div>
+      <div class="cosmo-splash-sub">OBSERVATORIO · ORÁCULO · GRIMORIO</div>
+    </div>
+  </div>
+
+  <div id="app" class="studio-shell">
+    <!-- Top Studio Header Bar -->
+    <header class="topbar" aria-label="Cosmotheca">
+      <div class="topbar-left">
+        <button type="button" class="icon-btn mobile-menu-btn" id="btn-toggle-sidebar" data-i18n-title="tipSidebar" data-i18n-aria="tipSidebar" title="Mostrar u ocultar menú lateral" aria-label="Alternar barra lateral">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
+            <defs>
+              <linearGradient id="brandNebulaGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7c6bff"/>
+                <stop offset="55%" stop-color="#c97bff"/>
+                <stop offset="100%" stop-color="#f3d58d"/>
+              </linearGradient>
+              <radialGradient id="brandNebulaBg" cx="0.35" cy="0.28" r="0.9">
+                <stop offset="0%" stop-color="#271e63"/>
+                <stop offset="60%" stop-color="#120f2e"/>
+                <stop offset="100%" stop-color="#090a1a"/>
+              </radialGradient>
+              <mask id="brandMoonMask">
+                <rect width="36" height="36" fill="#000"/>
+                <circle cx="17.3" cy="18" r="7.2" fill="#fff"/>
+                <circle cx="20" cy="15.6" r="5.9" fill="#000"/>
+              </mask>
+            </defs>
+            <rect x="1.5" y="1.5" width="33" height="33" rx="9" fill="url(#brandNebulaBg)" stroke="url(#brandNebulaGrad)" stroke-opacity="0.58" stroke-width="1.2"/>
+            <circle cx="18" cy="18" r="13" stroke="url(#brandNebulaGrad)" stroke-opacity="0.46" stroke-width="0.9" stroke-dasharray="2 2.5"/>
+            <ellipse cx="18" cy="18" rx="12" ry="4.5" transform="rotate(-24 18 18)" stroke="url(#brandNebulaGrad)" stroke-opacity="0.72" stroke-width="0.95"/>
+            <circle cx="17.3" cy="18" r="7.2" fill="#f7f8ff" mask="url(#brandMoonMask)"/>
+            <path d="M21 10.2 L21.9 13.3 L25 14.2 L21.9 15.1 L21 18.2 L20.1 15.1 L17 14.2 L20.1 13.3 Z" fill="url(#brandNebulaGrad)"/>
+            <circle cx="10.4" cy="10.6" r="1.15" fill="#f3d58d"/>
+          </svg>
+        </div>
+        <h1 class="brand-title" data-i18n="brand">Cosmotheca</h1>
+        <span class="topbar-sep desktop-only" aria-hidden="true"></span>
+        <div class="profile-tabs" id="profile-tabs" role="tablist" aria-label="Perfiles natales"></div>
+        <select id="mobile-profile-select" class="compact-select mobile-only" data-i18n-aria="profTitle" aria-label="Carta natal"></select>
+        <button type="button" class="icon-btn mobile-only" id="btn-mobile-add-profile" data-i18n-title="addProfile" data-i18n-aria="addProfile" title="+ Carta Natal" aria-label="+ Carta Natal">+</button>
+        <button type="button" class="ghost-btn add-profile-btn desktop-only" id="btn-add-profile" data-i18n="addProfile">+ Carta Natal</button>
+      </div>
+
+      <div class="topbar-center">
+        <button type="button" class="topbar-search-btn" id="btn-command-palette" data-i18n-title="cmdTitle" data-i18n-aria="cmdTitle" aria-label="Buscar en Cosmotheca">
+          <span class="topbar-search-ico" aria-hidden="true">⌕</span>
+          <span class="topbar-search-text" data-i18n="cmdTriggerText">Buscar…</span>
+          <kbd class="topbar-search-kbd" aria-hidden="true">Ctrl K</kbd>
+        </button>
+        <span class="telemetry-readout" id="topbar-telemetry" data-i18n="loadingEphem">Preparando el cielo…</span>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="icon-btn mobile-only" id="btn-mobile-search" data-i18n-title="cmdTitle" data-i18n-aria="cmdTitle" title="Buscar en Cosmotheca" aria-label="Buscar en Cosmotheca">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="16.2" y1="16.2" x2="21" y2="21"/></svg>
+        </button>
+        <label class="sr-only" for="philosophy-select" data-i18n="tipPhil">Filosofía celeste</label>
+        <select id="philosophy-select" class="compact-select" data-i18n-title="tipPhil" title="Cambiar filosofía astronómica o astrológica">
+          <option value="western" data-i18n="philWestern">Occidental</option>
+          <option value="iau" data-i18n="philIau">IAU 13</option>
+          <option value="vedic" data-i18n="philVedic">Védica</option>
+          <option value="chinese" data-i18n="philChinese">China BaZi</option>
+          <option value="maya" data-i18n="philMaya">Maya</option>
+          <option value="andean" data-i18n="philAndean">Andina</option>
+        </select>
+        <label class="sr-only" for="lang-select" data-i18n="tipLang">Idioma</label>
+        <select id="lang-select" class="compact-select lang-select desktop-only" data-i18n-title="tipLang" data-i18n-aria="tipLang" title="Idioma">
+          <option value="es">ES</option>
+          <option value="en">EN</option>
+          <option value="ru">RU</option>
+          <option value="de">DE</option>
+          <option value="fr">FR</option>
+          <option value="zh-TW">繁中</option>
+        </select>
+        <button type="button" class="icon-btn desktop-only" id="btn-toggle-dock" data-i18n-title="tipTimeDock" data-i18n-aria="tipTimeDock" title="Mostrar u ocultar máquina del tiempo" aria-label="Mostrar u ocultar máquina del tiempo">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><polyline points="12 7 12 12 15.5 14"/></svg>
+        </button>
+        <button type="button" class="icon-btn desktop-only" id="btn-theme" data-i18n-title="tipTheme" data-i18n-aria="tipTheme" title="Alternar Obsidiana / Marfil" aria-label="Alternar tema Obsidiana o Marfil">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="8"/>
+            <path d="M12 4 A8 8 0 0 1 12 20 Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-card-open" data-i18n-title="tipCard" data-i18n-aria="tipCard" title="Carta Editorial compartible" aria-label="Carta Editorial compartible">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="12" cy="11" r="4"/><path d="M7 18c1.4-2 3-3 5-3s3.6 1 5 3"/></svg>
+        </button>
+        <button type="button" class="icon-btn desktop-only" id="btn-studio-tools" popovertarget="studio-tools-popover" data-i18n-title="tipStudioTools" data-i18n-aria="tipStudioTools" title="Herramientas del estudio" aria-label="Herramientas del estudio">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/></svg>
+        </button>
+        <div id="studio-tools-popover" class="studio-popover" popover>
+          <button type="button" class="popover-item" id="btn-gps" data-i18n="gpsBtn">⌖ GPS</button>
+          <button type="button" class="popover-item" id="btn-audio" data-i18n="audioBtn">Audio</button>
+          <button type="button" class="popover-item" id="btn-night-vision" data-i18n="nightBtn">Visión nocturna</button>
+          <button type="button" class="popover-item" id="btn-quality" data-i18n-title="tipQuality" title="Cambiar rendimiento 3D">Ultra</button>
+          <button type="button" class="popover-item" id="btn-capture-png" data-i18n="tipPng">Exportar captura 3D PNG</button>
+          <button type="button" class="popover-item" id="btn-pop-dossier" data-i18n="dossierBtn">Exportar Dossier</button>
+        </div>
+        <button type="button" class="icon-btn" id="btn-toggle-inspector" data-i18n-title="tipInspector" data-i18n-aria="tipInspector" title="Mostrar u ocultar panel inspector" aria-label="Alternar inspector">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="1"/><line x1="15" y1="4" x2="15" y2="20"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrim for closing mobile drawers -->
+    <div id="drawer-scrim" class="drawer-scrim" hidden></div>
+
+    <!-- Left Studio Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegación">
+      <div class="sidebar-scroll scroller" id="sidebar-content"></div>
+    </aside>
+
+    <!-- Main Center Stage (Shared WebGL Canvas + 2D View Container) -->
+    <main class="stage" id="main-stage">
+      <div id="webgl-mount" class="webgl-mount" aria-label="3D"></div>
+      <div id="stage-overlay" class="stage-overlay"></div>
+      <div id="sky-compass-hud" class="sky-compass-hud" hidden aria-live="off">
+        <span class="sky-compass-reticle" aria-hidden="true"></span>
+        <span id="sky-compass-readout" class="sky-compass-readout">AZ 000° · N · ALT +00°</span>
+      </div>
+      <div id="pick-popover" class="pick-popover" hidden role="region" aria-label="Detalle"></div>
+      <div id="view-2d-mount" class="view-2d-mount scroller" hidden>
+        <div id="workspace-nav-host" class="workspace-nav-host"></div>
+        <div id="view-2d-body" class="view-2d-body"></div>
+      </div>
+    </main>
+
+    <!-- Right Inspector Panel -->
+    <aside class="inspector" id="inspector" aria-label="Inspector">
+      <div class="inspector-scroll scroller" id="inspector-content"></div>
+    </aside>
+
+    <!-- Bottom Timeline Dock -->
+    <footer class="timeline-dock" id="timeline-dock" aria-label="Tiempo"></footer>
+
+    <!-- Mobile Bottom Quick Navigation Bar (visible <= 820px) -->
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Navegación móvil">
+      <button type="button" class="mob-nav-btn active" data-mob-view="altar" data-mob-pillar="today">
+        <span class="mob-nav-ico">✧</span><span data-i18n="pillarToday">Hoy</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-view="election" data-mob-pillar="time">
+        <span class="mob-nav-ico">◷</span><span data-i18n="mobTime">Tiempo</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-view="oracle" data-mob-pillar="oracle">
+        <span class="mob-nav-ico">◈</span><span data-i18n="mobOracle">Oráculo</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-view="grimoire" data-mob-pillar="grimoire">
+        <span class="mob-nav-ico">☾</span><span data-i18n="mobGrimoire">Grimorio</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-action="menu">
+        <span class="mob-nav-ico">≡</span><span data-i18n="mobMenu">Menú</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Native Modal Dialog for Birth Chart / Event Creation & Editing -->
+  <dialog id="profile-dialog" class="studio-dialog" aria-labelledby="profile-dialog-title">
+    <form method="dialog" id="profile-form" class="dialog-form">
+      <div class="dialog-head">
+        <div class="dlg-title-row">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="profDlgGrad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7c6bff"/><stop offset="55%" stop-color="#c97bff"/><stop offset="100%" stop-color="#f3d58d"/>
+              </linearGradient>
+              <mask id="profDlgMoon"><rect width="32" height="32" fill="#000"/><circle cx="15.3" cy="16" r="6.6" fill="#fff"/><circle cx="17.8" cy="13.8" r="5.3" fill="#000"/></mask>
+            </defs>
+            <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#120f2e" stroke="url(#profDlgGrad)" stroke-width="1.2"/>
+            <circle cx="15.3" cy="16" r="6.6" fill="#f7f8ff" mask="url(#profDlgMoon)"/>
+            <path d="M18.8 9.2 L19.6 12 L22.4 12.8 L19.6 13.6 L18.8 16.4 L18 13.6 L15.2 12.8 L18 12 Z" fill="url(#profDlgGrad)"/>
+          </svg>
+          <h2 id="profile-dialog-title" data-i18n="profTitle">Tu Carta Natal o Fecha Especial</h2>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-dialog" data-i18n-aria="close" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="dialog-grid">
+        <label class="field span-2">
+          <span data-i18n="profName">Nombre o título de la carta</span>
+          <input type="text" id="prof-name" required maxlength="40" data-i18n-placeholder="profNamePh" placeholder="Ej. Mi carta natal, Ana, Luna nueva…" autofocus />
+        </label>
+        <label class="field">
+          <span data-i18n="profDate">Fecha</span>
+          <input type="date" id="prof-date" required />
+        </label>
+        <label class="field">
+          <span data-i18n="profTime">Hora local</span>
+          <input type="time" id="prof-time" required value="12:00" />
+        </label>
+        <label class="inline-check span-2">
+          <input type="checkbox" id="prof-unknown-time" />
+          <span data-i18n="profUnknownTime">No sé la hora exacta (usar mediodía 12:00)</span>
+        </label>
+        <label class="field span-2">
+          <span data-i18n="profCity">Lugar de nacimiento o ciudad</span>
+          <div style="display:flex;gap:6px">
+            <select id="prof-city" style="flex:1"></select>
+            <button type="button" class="ghost-btn" id="btn-prof-gps" data-i18n="gpsBtn">⌖ GPS</button>
+          </div>
+        </label>
+        <label class="field span-2">
+          <span data-i18n="profRole">¿Para qué es esta carta?</span>
+          <select id="prof-role">
+            <option value="primary" data-i18n="profPrimary">Mi carta principal (A)</option>
+            <option value="secondary" data-i18n="profSecondary">Persona para comparar (B)</option>
+            <option value="event" data-i18n="profEvent">Fecha especial / Evento</option>
+          </select>
+        </label>
+        <details class="dialog-advanced span-2">
+          <summary data-i18n="profAdvancedCoords">Coordenadas y zona horaria (automático al elegir ciudad)</summary>
+          <div class="dialog-grid" style="margin-top:8px">
+            <label class="field">
+              <span data-i18n="profLat">Latitud (°)</span>
+              <input type="number" id="prof-lat" step="0.0001" min="-89" max="89" required />
+            </label>
+            <label class="field">
+              <span data-i18n="profLon">Longitud (°)</span>
+              <input type="number" id="prof-lon" step="0.0001" min="-180" max="180" required />
+            </label>
+            <label class="field span-2">
+              <span data-i18n="profTz">Zona UTC (horas)</span>
+              <input type="number" id="prof-tz" step="0.25" min="-12" max="14" required />
+            </label>
+          </div>
+        </details>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="ghost-btn danger-btn" id="btn-delete-profile" data-i18n="delete" hidden>Eliminar</button>
+        <div class="dialog-actions-right">
+          <button type="button" class="ghost-btn" id="btn-cancel-profile" data-i18n="cancel">Cancelar</button>
+          <button type="submit" class="primary-btn" data-i18n="save">Guardar perfil</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Native Modal Dialog for Shareable Cosmic / Oracle Card (Story 9:16 & Post 1:1) -->
+  <dialog id="card-dialog" class="studio-dialog card-dialog" aria-labelledby="card-dialog-title">
+    <div class="dialog-form">
+      <div class="dialog-head">
+        <div class="dlg-title-row">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cardDlgGrad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7c6bff"/><stop offset="55%" stop-color="#c97bff"/><stop offset="100%" stop-color="#f3d58d"/>
+              </linearGradient>
+              <mask id="cardDlgMoon"><rect width="32" height="32" fill="#000"/><circle cx="15.3" cy="16" r="6.6" fill="#fff"/><circle cx="17.8" cy="13.8" r="5.3" fill="#000"/></mask>
+            </defs>
+            <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#120f2e" stroke="url(#cardDlgGrad)" stroke-width="1.2"/>
+            <circle cx="15.3" cy="16" r="6.6" fill="#f7f8ff" mask="url(#cardDlgMoon)"/>
+            <path d="M18.8 9.2 L19.6 12 L22.4 12.8 L19.6 13.6 L18.8 16.4 L18 13.6 L15.2 12.8 L18 12 Z" fill="url(#cardDlgGrad)"/>
+          </svg>
+          <h2 id="card-dialog-title" data-i18n="cardTitle">Carta Editorial · Cosmotheca</h2>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-card-dialog" data-i18n-aria="close" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="card-dialog-controls">
+        <div class="seg-group" role="group">
+          <button type="button" class="ghost-btn active" data-card-format="story" data-i18n="cardStory">Story 9:16</button>
+          <button type="button" class="ghost-btn" data-card-format="square" data-i18n="cardSquare">Post 1:1</button>
+        </div>
+        <div class="seg-group" role="group" id="card-theme-group">
+          <button type="button" class="ghost-btn active" data-card-theme="noir" data-i18n="themeObsidian">Obsidiana</button>
+          <button type="button" class="ghost-btn" data-card-theme="ivory" data-i18n="themeIvory">Marfil</button>
+        </div>
+        <div class="seg-group" role="group" id="card-visual-group">
+          <button type="button" class="ghost-btn active" data-card-visual="wheel" data-i18n="cardWheel">Rueda Natal HD</button>
+          <button type="button" class="ghost-btn" data-card-visual="3d" data-i18n="card3d">Escena 3D Actual</button>
+        </div>
+      </div>
+      <div class="card-preview-wrap scroller">
+        <img id="card-preview-img" class="card-preview-img" alt="Cosmotheca" />
+      </div>
+      <div class="dialog-foot">
+        <span class="trad-sub" data-i18n="cardNote">PNG HD listo para WhatsApp o Instagram</span>
+        <div class="dialog-actions-right">
+          <button type="button" class="ghost-btn" id="btn-card-save" data-i18n="cardSave">Guardar PNG</button>
+          <button type="button" class="primary-btn" id="btn-card-share" data-i18n="cardShare">Compartir</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Modal Dialog for 5-Step Ceremonial Nebula Onboarding -->
+  <dialog id="onboarding-dialog" class="studio-dialog onboarding-dialog" aria-labelledby="onboard-dialog-title">
+    <div class="onb-ambient" aria-hidden="true">
+      <div class="onb-orb onb-orb-1"></div>
+      <div class="onb-orb onb-orb-2"></div>
+      <svg class="onb-constellation-bg" viewBox="0 0 600 420" fill="none" preserveAspectRatio="xMidYMid slice">
+        <g stroke="currentColor" stroke-opacity="0.16" stroke-width="0.8">
+          <polyline points="54,78 122,52 178,108 136,164 54,78"/>
+          <polyline points="424,58 488,92 544,64 522,138 456,154"/>
+          <polyline points="82,318 148,292 192,356 266,338"/>
+          <polyline points="410,336 476,294 542,326 510,378"/>
+        </g>
+        <g fill="currentColor">
+          <circle class="onb-twinkle" cx="54" cy="78" r="2"/>
+          <circle class="onb-twinkle t2" cx="122" cy="52" r="1.5"/>
+          <circle class="onb-twinkle t3" cx="178" cy="108" r="2.2"/>
+          <circle class="onb-twinkle" cx="136" cy="164" r="1.4"/>
+          <circle class="onb-twinkle t2" cx="424" cy="58" r="1.6"/>
+          <circle class="onb-twinkle t3" cx="488" cy="92" r="2.1"/>
+          <circle class="onb-twinkle" cx="544" cy="64" r="1.5"/>
+          <circle class="onb-twinkle t2" cx="522" cy="138" r="2"/>
+          <circle class="onb-twinkle t3" cx="456" cy="154" r="1.4"/>
+          <circle class="onb-twinkle" cx="82" cy="318" r="1.8"/>
+          <circle class="onb-twinkle t2" cx="148" cy="292" r="1.5"/>
+          <circle class="onb-twinkle t3" cx="192" cy="356" r="2"/>
+          <circle class="onb-twinkle" cx="266" cy="338" r="1.3"/>
+          <circle class="onb-twinkle t2" cx="410" cy="336" r="1.7"/>
+          <circle class="onb-twinkle t3" cx="476" cy="294" r="2"/>
+          <circle class="onb-twinkle" cx="542" cy="326" r="1.5"/>
+          <circle class="onb-twinkle t2" cx="510" cy="378" r="1.8"/>
+          <circle class="onb-twinkle t3" cx="312" cy="38" r="1.3"/>
+          <circle class="onb-twinkle" cx="288" cy="386" r="1.4"/>
+          <circle class="onb-twinkle t2" cx="36" cy="210" r="1.5"/>
+          <circle class="onb-twinkle t3" cx="566" cy="214" r="1.6"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="onb-shell">
+      <div class="onb-top">
+        <div class="onb-brand-row">
+          <svg viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true" style="flex-shrink:0">
+            <defs>
+              <linearGradient id="onbHdrGrad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7c6bff"/><stop offset="55%" stop-color="var(--onb-accent, #c97bff)"/><stop offset="100%" stop-color="#f3d58d"/>
+              </linearGradient>
+              <mask id="onbHdrMoon"><rect width="32" height="32" fill="#000"/><circle cx="15.3" cy="16" r="6.6" fill="#fff"/><circle cx="17.8" cy="13.8" r="5.3" fill="#000"/></mask>
+            </defs>
+            <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#120f2e" stroke="url(#onbHdrGrad)" stroke-width="1.2"/>
+            <circle cx="15.3" cy="16" r="6.6" fill="#f7f8ff" mask="url(#onbHdrMoon)"/>
+            <path d="M18.8 9.2 L19.6 12 L22.4 12.8 L19.6 13.6 L18.8 16.4 L18 13.6 L15.2 12.8 L18 12 Z" fill="url(#onbHdrGrad)"/>
+          </svg>
+          <h1 id="onboard-dialog-title" class="onb-brand-h1" data-i18n="brand">Cosmotheca</h1>
+          <span class="onboard-step-badge" id="onboard-step-badge">1 / 5</span>
+        </div>
+        <div class="onb-top-actions">
+          <button type="button" class="ghost-btn onb-motion-btn" id="btn-onboard-motion">⏸</button>
+          <button type="button" class="ghost-btn" id="btn-onboard-skip" data-i18n="onbSkipBtn">Explorar primero</button>
+        </div>
+      </div>
+
+      <div class="onb-progress" id="onboard-progress" aria-hidden="true">
+        <span class="onb-prog-seg active"></span>
+        <span class="onb-prog-seg"></span>
+        <span class="onb-prog-seg"></span>
+        <span class="onb-prog-seg"></span>
+        <span class="onb-prog-seg"></span>
+      </div>
+
+      <div id="onboarding-body" class="onb-body scroller"></div>
+    </div>
+  </dialog>
+
+</body>
+</html>

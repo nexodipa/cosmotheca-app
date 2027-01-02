@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Cosmotheca by Inner Oraculum — Suite Astrológica, Grimorio & Studio Pro</title>
+<meta name="description" content="Observatorio astronómico 3D offline, 6 tradiciones astrológicas, Diseño Humano, Claves Genéticas, Sinastría Pro, 10 oráculos históricos y Studio Pro marca blanca." />
+<style>
+  :root {
+    --bg: #08070f;
+    --bg-2: #0f0d1c;
+    --card: #151226;
+    --card-2: #1c1733;
+    --line: rgba(212, 175, 55, 0.24);
+    --line-soft: rgba(226, 214, 248, 0.14);
+    --text: #f5efe2;
+    --muted: #b9aecb;
+    --gold: #d4af37;
+    --gold-hi: #f3d58d;
+    --iris: #7c6bff;
+    --orchid: #c97bff;
+    --mint: #6be2c2;
+    --ivory-btn-ink: #120d0a;
+  }
+  [data-theme="ivory"] {
+    --bg: #f8f3e9;
+    --bg-2: #f1e9da;
+    --card: #ffffff;
+    --card-2: #faf4e8;
+    --line: rgba(143, 105, 32, 0.30);
+    --line-soft: rgba(92, 76, 56, 0.16);
+    --text: #1f1710;
+    --muted: #5c4d3c;
+    --gold: #8e6920;
+    --gold-hi: #b88b2e;
+    --iris: #5946d6;
+    --orchid: #9b47c7;
+    --mint: #1d755e;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(ellipse 900px 520px at 15% -5%, rgba(124, 107, 255, 0.20), transparent 65%),
+      radial-gradient(ellipse 760px 460px at 88% 8%, rgba(212, 175, 55, 0.14), transparent 65%),
+      var(--bg);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", "Noto Serif TC", serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .sans { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: inherit; }
+
+  header {
+    position: sticky; top: 0; z-index: 40;
+    backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 12px 0; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand strong { letter-spacing: 0.12em; font-size: 14px; text-transform: uppercase; }
+  .brand small { display: block; font-size: 10px; letter-spacing: 0.16em; color: var(--gold); text-transform: uppercase; }
+  .nav-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .chip-btn {
+    border: 1px solid var(--line); background: var(--card); color: var(--text);
+    border-radius: 999px; padding: 6px 12px; font-size: 12px; cursor: pointer;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+  .chip-btn:hover { border-color: var(--gold); }
+
+  .hero {
+    padding: 64px 0 44px;
+    display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: center;
+  }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px 14px; font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gold); background: color-mix(in srgb, var(--gold) 8%, transparent);
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 54px);
+    line-height: 1.08; margin: 16px 0 14px; letter-spacing: -0.01em;
+  }
+  .hero p.lead { font-size: 18px; color: var(--muted); max-width: 60ch; margin: 0 0 26px; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, var(--gold-hi), var(--gold));
+    color: var(--ivory-btn-ink); text-decoration: none; border: 0;
+    padding: 12px 22px; border-radius: 10px; font-weight: 700; font-size: 14px;
+    cursor: pointer; font-family: ui-sans-serif, system-ui, sans-serif;
+    box-shadow: 0 10px 28px rgba(212, 175, 55, 0.22);
+  }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); background: var(--card); color: var(--text);
+    text-decoration: none; padding: 11px 18px; border-radius: 10px; font-size: 14px;
+    cursor: pointer; font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+  .btn-ghost:hover { border-color: var(--gold); }
+  .hero-crest-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+    padding: 30px 24px; text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+  }
+  .stats-mini {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 20px;
+  }
+  .stat-pill {
+    border: 1px solid var(--line-soft); border-radius: 12px; padding: 10px; background: var(--card-2);
+  }
+  .stat-pill strong { display: block; font-size: 18px; color: var(--gold-hi); }
+  .stat-pill span { font-size: 11px; color: var(--muted); font-family: ui-sans-serif, system-ui, sans-serif; }
+
+  section.block { padding: 48px 0; border-top: 1px solid var(--line-soft); }
+  .sec-head { max-width: 720px; margin-bottom: 24px; }
+  .sec-head h2 { font-size: clamp(24px, 3.2vw, 34px); margin: 8px 0 8px; }
+  .sec-head p { color: var(--muted); margin: 0; }
+
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line-soft);
+    border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .card.featured {
+    border-color: var(--gold);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 9%, var(--card)), var(--card));
+    box-shadow: 0 18px 44px rgba(212, 175, 55, 0.14);
+  }
+  .price { font-size: 32px; font-weight: 700; color: var(--gold-hi); line-height: 1.1; }
+  .price small { font-size: 13px; color: var(--muted); font-weight: 400; }
+  ul.feat-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: var(--muted); font-family: ui-sans-serif, system-ui, sans-serif; }
+  ul.feat-list li::before { content: "✦ "; color: var(--gold); }
+
+  .roi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+  .slider-row { display: grid; gap: 6px; margin-bottom: 14px; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; }
+  .slider-head { display: flex; justify-content: space-between; }
+  input[type="range"] { width: 100%; accent-color: var(--gold); }
+  .roi-kpi-box {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 8px;
+  }
+  .roi-kpi {
+    border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: var(--card-2);
+  }
+  .roi-kpi span { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-family: ui-monospace, monospace; }
+  .roi-kpi strong { font-size: 24px; color: var(--gold-hi); }
+  .roi-kpi.mint strong { color: var(--mint); }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line-soft); border-radius: 16px; background: var(--card); }
+  table { width: 100%; border-collapse: collapse; min-width: 680px; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; }
+  th, td { padding: 12px 14px; border-bottom: 1px solid var(--line-soft); text-align: center; }
+  th:first-child, td:first-child { text-align: left; font-weight: 600; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); background: var(--card-2); }
+  tr:last-child td { border-bottom: 0; }
+  td.us { background: color-mix(in srgb, var(--gold) 8%, transparent); font-weight: 700; color: var(--gold-hi); }
+
+  details {
+    background: var(--card); border: 1px solid var(--line-soft);
+    border-radius: 12px; padding: 14px 16px;
+  }
+  details + details { margin-top: 10px; }
+  summary { cursor: pointer; font-weight: 700; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 14px; }
+  details p { margin: 10px 0 0; font-size: 14px; color: var(--muted); font-family: ui-sans-serif, system-ui, sans-serif; }
+
+  .owner-box {
+    border: 1px dashed var(--line); border-radius: 16px; padding: 18px 20px; background: var(--bg-2);
+  }
+  .owner-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+  .owner-fields label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); font-family: ui-sans-serif, system-ui, sans-serif; }
+  .owner-fields input {
+    background: var(--card); color: var(--text); border: 1px solid var(--line-soft);
+    border-radius: 8px; padding: 9px 10px; font-size: 13px;
+  }
+
+  footer {
+    border-top: 1px solid var(--line-soft); padding: 28px 0 42px;
+    text-align: center; color: var(--muted); font-size: 12.5px;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
+  @media (max-width: 920px) {
+    .hero, .grid-4, .grid-3, .grid-2, .roi-grid, .owner-fields { grid-template-columns: 1fr; }
+    .hero { padding-top: 38px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 160 160" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="navLogoG" x1="18" y1="18" x2="142" y2="142" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#7c6bff"/><stop offset="52%" stop-color="#c97bff"/><stop offset="100%" stop-color="#f3d58d"/>
+          </linearGradient>
+          <radialGradient id="navLogoBg" cx="0.38" cy="0.28" r="0.88">
+            <stop offset="0%" stop-color="#251d5e"/><stop offset="58%" stop-color="#120f2e"/><stop offset="100%" stop-color="#090a1a"/>
+          </radialGradient>
+          <mask id="navMoonM"><rect width="160" height="160" fill="#000"/><circle cx="77" cy="80" r="31" fill="#fff"/><circle cx="88" cy="70" r="25" fill="#000"/></mask>
+        </defs>
+        <rect x="6" y="6" width="148" height="148" rx="38" fill="url(#navLogoBg)"/>
+        <rect x="6.75" y="6.75" width="146.5" height="146.5" rx="37.25" stroke="url(#navLogoG)" stroke-opacity="0.48" stroke-width="1.5"/>
+        <circle cx="80" cy="80" r="62" stroke="url(#navLogoG)" stroke-opacity="0.52" stroke-width="1.35" stroke-dasharray="3.5 5.5"/>
+        <ellipse cx="80" cy="80" rx="57" ry="21" transform="rotate(-24 80 80)" stroke="url(#navLogoG)" stroke-opacity="0.74" stroke-width="1.35"/>
+        <circle cx="77" cy="80" r="31" fill="#f7f8ff" mask="url(#navMoonM)"/>
+        <path d="M92 48 L95.7 61 L108.5 64.7 L95.7 68.4 L92 81.4 L88.3 68.4 L75.5 64.7 L88.3 61 Z" fill="url(#navLogoG)"/>
+        <path d="M51 45 L52.6 50.4 L58 52 L52.6 53.6 L51 59 L49.4 53.6 L44 52 L49.4 50.4 Z" fill="#f3d58d"/>
+      </svg>
+      <span><strong>Cosmotheca</strong><small>Inner Oraculum · v10.5.0</small></span>
+    </a>
+    <div class="nav-controls">
+      <a class="chip-btn" href="#pricing" style="text-decoration:none" data-i18n="navPricing">Precios</a>
+      <a class="chip-btn" href="#roi" style="text-decoration:none" data-i18n="navRoi">Calculadora ROI</a>
+      <a class="chip-btn" href="#compare" style="text-decoration:none" data-i18n="navCompare">Comparativa</a>
+      <button type="button" class="chip-btn" id="lang-toggle">ES / EN</button>
+      <button type="button" class="chip-btn" id="theme-toggle">◐ Tema</button>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <section class="hero">
+    <div>
+      <span class="kicker mono" data-i18n="heroKicker">✦ OFFLINE-FIRST · iPhone / iPad (iOS) · Android · Windows</span>
+      <h1 data-i18n="heroTitle">Tu observatorio astral, grimorio y estudio de consultas en una sola app.</h1>
+      <p class="lead" data-i18n="heroLead">Combina efemérides 3D en tiempo real, 6 tradiciones astrológicas, Diseño Humano (−88°), Claves Genéticas, Sinastría Bi-Wheel, 10 oráculos históricos y reportes PDF marca blanca sin suscripciones obligatorias ni servidores en la nube.</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://nexodipa.github.io/cosmotheca-app/" target="_blank" rel="noopener noreferrer" data-i18n="dlIos"> Instalar en iPhone / iPad (iOS)</a>
+        <a class="btn-ghost" href="https://drive.google.com/file/d/19x-etgx10AKYv3ViBGL7YXVHOYBD-12q/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-i18n="dlApk">⬇ Android APK</a>
+        <a class="btn-ghost" href="https://drive.google.com/file/d/1sbM3bdbVPDSHm6f7BvmMtT5E5lDLK02i/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-i18n="dlWin">⬇ Windows EXE</a>
+        <a class="btn-ghost" href="https://github.com/nexodipa/aldebaran-cosmo/releases/tag/v10.5.0" target="_blank" rel="noopener noreferrer">GitHub v10.5.0</a>
+      </div>
+    </div>
+    <div class="hero-crest-card">
+      <svg viewBox="0 0 160 160" width="128" height="128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="heroLogoG" x1="18" y1="18" x2="142" y2="142" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#7c6bff"/><stop offset="52%" stop-color="#c97bff"/><stop offset="100%" stop-color="#f3d58d"/>
+          </linearGradient>
+          <radialGradient id="heroLogoBg" cx="0.38" cy="0.28" r="0.88">
+            <stop offset="0%" stop-color="#251d5e"/><stop offset="58%" stop-color="#120f2e"/><stop offset="100%" stop-color="#090a1a"/>
+          </radialGradient>
+          <radialGradient id="heroGlow" cx="0.5" cy="0.45" r="0.52">
+            <stop offset="0%" stop-color="#9e7bff" stop-opacity="0.62"/><stop offset="100%" stop-color="#0d0c24" stop-opacity="0"/>
+          </radialGradient>
+          <mask id="heroMoonM"><rect width="160" height="160" fill="#000"/><circle cx="77" cy="80" r="31" fill="#fff"/><circle cx="88" cy="70" r="25" fill="#000"/></mask>
+        </defs>
+        <rect x="6" y="6" width="148" height="148" rx="38" fill="url(#heroLogoBg)"/>
+        <ellipse cx="64" cy="54" rx="52" ry="48" fill="url(#heroGlow)" opacity="0.72"/>
+        <rect x="6.75" y="6.75" width="146.5" height="146.5" rx="37.25" stroke="url(#heroLogoG)" stroke-opacity="0.48" stroke-width="1.5"/>
+        <circle cx="80" cy="80" r="62" stroke="url(#heroLogoG)" stroke-opacity="0.52" stroke-width="1.35" stroke-dasharray="3.5 5.5"/>
+        <circle cx="80" cy="80" r="51" stroke="url(#heroLogoG)" stroke-opacity="0.34" stroke-width="1.15"/>
+        <ellipse cx="80" cy="80" rx="57" ry="21" transform="rotate(-24 80 80)" stroke="url(#heroLogoG)" stroke-opacity="0.74" stroke-width="1.35"/>
+        <ellipse cx="80" cy="80" rx="51" ry="17" transform="rotate(34 80 80)" stroke="url(#heroLogoG)" stroke-opacity="0.38" stroke-width="0.95"/>
+        <circle cx="77" cy="80" r="31" fill="#f7f8ff" mask="url(#heroMoonM)"/>
+        <path d="M92 48 L95.7 61 L108.5 64.7 L95.7 68.4 L92 81.4 L88.3 68.4 L75.5 64.7 L88.3 61 Z" fill="url(#heroLogoG)"/>
+        <path d="M92 52 L94.4 61.7 L104 64.7 L94.4 67.7 L92 77.4 L89.6 67.7 L80 64.7 L89.6 61.7 Z" fill="#f7f8ff" fill-opacity="0.92"/>
+        <path d="M51 45 L52.6 50.4 L58 52 L52.6 53.6 L51 59 L49.4 53.6 L44 52 L49.4 50.4 Z" fill="#f3d58d"/>
+      </svg>
+      <div class="stats-mini">
+        <div class="stat-pill"><strong>6</strong><span data-i18n="statTrad">Tradiciones astrológicas</span></div>
+        <div class="stat-pill"><strong>10</strong><span data-i18n="statOrac">Oráculos históricos</span></div>
+        <div class="stat-pill"><strong>100+</strong><span data-i18n="statRit">Rituales & 233 fichas</span></div>
+        <div class="stat-pill"><strong>6</strong><span data-i18n="statLang">Idiomas incl. zh-TW</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="reports">
+    <div class="sec-head">
+      <div class="kicker mono" data-i18n="repKicker">4 ENTREGABLES DE LUJO · PDF MARCA BLANCA</div>
+      <h2 data-i18n="repTitle">Reportes listos para imprimir y cobrar como consultoría premium</h2>
+      <p data-i18n="repSub">Genera HTML/PDF en papel Marfil u Obsidiana con tu logotipo, firma y datos de contacto en los 6 idiomas. Sin licencia llevan un sello discreto Demo; con licencia Pro/Studio quedan 100% bajo tu marca.</p>
+    </div>
+    <div class="grid-4">
+      <article class="card"><div class="mono" style="color:var(--gold);font-size:11px">01 · USD 35</div><h3 data-i18n="r1t">Carta Natal Maestra</h3><p class="sans" style="font-size:13px;color:var(--muted);margin:0" data-i18n="r1d">Tríada natal, tabla planetaria, BodyGraph de Diseño Humano (−88°) y Perfil Hologenético.</p></article>
+      <article class="card"><div class="mono" style="color:var(--gold);font-size:11px">02 · USD 45</div><h3 data-i18n="r2t">Sinastría & Compuesta</h3><p class="sans" style="font-size:13px;color:var(--muted);margin:0" data-i18n="r2d">Doble rueda Bi-Wheel vectorial, carta compuesta de punto medio y 4 pilares de relación.</p></article>
+      <article class="card"><div class="mono" style="color:var(--gold);font-size:11px">03 · USD 39</div><h3 data-i18n="r3t">Anuario Solar 12 Meses</h3><p class="sans" style="font-size:13px;color:var(--muted);margin:0" data-i18n="r3d">Curva anual SVG, progresiones secundarias, brújula vocacional y 12 fechas de poder.</p></article>
+      <article class="card"><div class="mono" style="color:var(--gold);font-size:11px">04 · USD 19</div><h3 data-i18n="r4t">Dossier de Oráculo</h3><p class="sans" style="font-size:13px;color:var(--muted);margin:0" data-i18n="r4d">Síntesis de tirada, fase lunar exacta, pregunta del consultante y notas editoriales.</p></article>
+    </div>
+  </section>
+
+  <section class="block" id="pricing">
+    <div class="sec-head">
+      <div class="kicker mono" data-i18n="priceKicker">LICENCIA ÚNICA · VERIFICACIÓN OFFLINE ECDSA P-256</div>
+      <h2 data-i18n="priceTitle">Elige tu edición de Cosmotheca</h2>
+      <p data-i18n="priceSub">Empieza gratis y desbloquea la suite comercial de Inner Oraculum cuando quieras monetizar tus lecturas.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <div class="mono" style="font-size:11px;color:var(--muted)">EDICIÓN EXPLORADOR</div>
+        <h3 style="margin:0" data-i18n="t1Name">Gratis</h3>
+        <div class="price">USD 0 <small data-i18n="t1Per">para siempre</small></div>
+        <ul class="feat-list">
+          <li data-i18n="t1f1">Observatorio 3D y 6 tradiciones astrológicas</li>
+          <li data-i18n="t1f2">Diseño Humano, Quiromancia y Sinastría Pro</li>
+          <li data-i18n="t1f3">Grimorio completo (16 senderos, 100 rituales, Atlas Shem &amp; Goetia 72×5°)</li>
+          <li data-i18n="t1f4">Reportes PDF con marca Demo</li>
+        </ul>
+        <a class="btn-ghost" href="https://nexodipa.github.io/cosmotheca-app/" target="_blank" rel="noopener noreferrer" style="margin-top:auto" data-i18n="t1Btn">Abrir / Instalar Gratis</a>
+      </article>
+
+      <article class="card">
+        <div class="mono" style="font-size:11px;color:var(--gold)">B2C · USO PERSONAL PRO</div>
+        <h3 style="margin:0" data-i18n="t2Name">Pro Vitalicio</h3>
+        <div class="price">USD 14.99 <small data-i18n="t2Per">pago único</small></div>
+        <ul class="feat-list">
+          <li data-i18n="t2f1">Todo lo incluido en Gratis</li>
+          <li data-i18n="t2f2">4 Reportes PDF limpios sin marca Demo</li>
+          <li data-i18n="t2f3">Licencia vitalicia firmada offline ECDSA P-256</li>
+          <li data-i18n="t2f4">Funciona en iPhone/iPad (iOS) + Android + Windows</li>
+        </ul>
+        <a class="btn-primary js-buy" data-tier="PRO" data-price="USD 14.99" href="#owner" style="margin-top:auto" data-i18n="t2Btn">Solicitar Licencia Pro</a>
+      </article>
+
+      <article class="card featured">
+        <div class="mono" style="font-size:11px;color:var(--gold-hi)">B2B · CONSULTORES & ESCUELAS</div>
+        <h3 style="margin:0" data-i18n="t3Name">Studio Pro</h3>
+        <div class="price">USD 49.99 <small data-i18n="t3Per">pago único</small></div>
+        <ul class="feat-list">
+          <li data-i18n="t3f1">Todo lo de Pro + Marca Blanca total (logo & firma)</li>
+          <li data-i18n="t3f2">CRM ilimitado de clientes + exportación CSV</li>
+          <li data-i18n="t3f3">Botón directo WhatsApp y control de tarifas</li>
+          <li data-i18n="t3f4">Derecho comercial para vender tus reportes PDF</li>
+        </ul>
+        <a class="btn-primary js-buy" data-tier="STUDIO" data-price="USD 49.99" href="#owner" style="margin-top:auto" data-i18n="t3Btn">Solicitar Studio Pro</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="roi">
+    <div class="sec-head">
+      <div class="kicker mono" data-i18n="roiKicker">CALCULADORA B2B</div>
+      <h2 data-i18n="roiTitle">¿En cuántas lecturas recuperas Studio Pro?</h2>
+      <p data-i18n="roiSub">Ajusta tus clientes mensuales y tu tarifa promedio por dossier PDF o sesión.</p>
+    </div>
+    <div class="roi-grid">
+      <div class="card">
+        <label class="slider-row">
+          <span class="slider-head"><span data-i18n="roiClientsLbl">Clientes al mes</span><strong id="roi-clients-val">12</strong></span>
+          <input type="range" id="roi-clients" min="2" max="120" value="12" />
+        </label>
+        <label class="slider-row">
+          <span class="slider-head"><span data-i18n="roiPriceLbl">Tarifa promedio por lectura (USD)</span><strong id="roi-price-val">USD 35</strong></span>
+          <input type="range" id="roi-price" min="10" max="150" step="5" value="35" />
+        </label>
+        <label class="slider-row" style="margin-bottom:0">
+          <span class="slider-head"><span data-i18n="roiUpsellLbl">Paquete anual / pareja adicional</span><strong id="roi-upsell-val">20%</strong></span>
+          <input type="range" id="roi-upsell" min="0" max="60" step="5" value="20" />
+        </label>
+      </div>
+      <div class="card" style="justify-content:center">
+        <div class="roi-kpi-box">
+          <div class="roi-kpi"><span data-i18n="roiMoLbl">Ingreso mensual</span><strong id="roi-mo">USD 504</strong></div>
+          <div class="roi-kpi"><span data-i18n="roiYrLbl">Ingreso anual</span><strong id="roi-yr">USD 6,048</strong></div>
+          <div class="roi-kpi mint"><span data-i18n="roiBreakLbl">Recuperación licencia</span><strong id="roi-break">2 lecturas</strong></div>
+          <div class="roi-kpi mint"><span data-i18n="roiRoiLbl">Retorno anual (ROI)</span><strong id="roi-mult">120x</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="compare">
+    <div class="sec-head">
+      <div class="kicker mono" data-i18n="cmpKicker">MERCADO 2026</div>
+      <h2 data-i18n="cmpTitle">Comparativa frente a las apps más populares</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="cmpColFeat">Característica</th>
+            <th class="us">Cosmotheca v10.5</th>
+            <th>Co–Star</th>
+            <th>Nebula</th>
+            <th>The Pattern</th>
+            <th>AstroMatrix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td data-i18n="cmpR1">100% Offline (iOS + Android + Windows)</td><td class="us">✓</td><td>✕</td><td>✕</td><td>✕</td><td>Parcial</td></tr>
+          <tr><td data-i18n="cmpR2">6 tradiciones (Védica, BaZi, Maya…)</td><td class="us">✓</td><td>✕</td><td>✕</td><td>✕</td><td>Parcial</td></tr>
+          <tr><td data-i18n="cmpR3">Diseño Humano + Claves Genéticas</td><td class="us">✓</td><td>✕</td><td>✕</td><td>✕</td><td>✕</td></tr>
+          <tr><td data-i18n="cmpR4">PDF Marca Blanca + CRM + WhatsApp</td><td class="us">✓</td><td>✕</td><td>✕</td><td>✕</td><td>✕</td></tr>
+          <tr><td data-i18n="cmpR5">10 Oráculos + Grimorio + Cábala &amp; Shem/Goetia (72)</td><td class="us">✓</td><td>✕</td><td>Parcial</td><td>✕</td><td>Parcial</td></tr>
+          <tr><td data-i18n="cmpR6">Modelo de precio</td><td class="us">USD 0 / 14.99 / 49.99 único</td><td>Suscripción</td><td>Suscripción semanal</td><td>Suscripción</td><td>Ads / Pro</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="sec-head">
+      <div class="kicker mono">FAQ</div>
+      <h2 data-i18n="faqTitle">Preguntas frecuentes</h2>
+    </div>
+    <details open><summary data-i18n="q0">¿Cómo instalo Cosmotheca en iPhone o iPad (iOS) sin App Store?</summary><p data-i18n="a0">Abre https://nexodipa.github.io/cosmotheca-app/ directamente en Safari (no dentro de Instagram ni TikTok), toca el botón Compartir (⎋) → «Añadir a pantalla de inicio» (＋) → «Añadir». Se instala en pantalla completa con icono propio y funciona offline.</p></details>
+    <details><summary data-i18n="q1">¿Necesito internet para usar Cosmotheca o validar mi licencia?</summary><p data-i18n="a1">No. Tras la primera carga, toda la astronomía, los 10 oráculos, el Grimorio, Diseño Humano y la verificación criptográfica ECDSA P-256 ocurren 100% dentro de tu dispositivo.</p></details>
+    <details><summary data-i18n="q2">¿Puedo vender los reportes PDF que genero con Studio Pro?</summary><p data-i18n="a2">Sí. La licencia Studio Pro (USD 49.99 pago único) incluye uso comercial, CRM ilimitado y reportes sin marca de agua con tu propio logotipo y firma.</p></details>
+    <details><summary data-i18n="q3">¿Funciona en iPhone, Android y PC con Windows?</summary><p data-i18n="a3">Sí. Instala la PWA en iPhone/iPad, el APK firmado en Android o el ejecutable portátil en Windows x64 y activa la misma clave en tus equipos.</p></details>
+  </section>
+
+  <section class="block" id="owner">
+    <div class="owner-box">
+      <div class="mono" style="font-size:11px;color:var(--gold)" data-i18n="ownKicker">PANEL DEL PROPIETARIO · PERSONALIZAR ENLACES DE COMPRA</div>
+      <p class="sans" style="font-size:13px;color:var(--muted);margin:6px 0 0" data-i18n="ownSub">Configura tu número de WhatsApp (ej. 593991234567) o tu link de Hotmart / Gumroad / LemonSqueezy para que los botones de compra apunten directo a tu caja.</p>
+      <div class="owner-fields">
+        <label>WhatsApp (solo dígitos)<input type="text" id="own-wa" placeholder="593991234567" /></label>
+        <label>Checkout Pro (USD 14.99)<input type="url" id="own-pro" placeholder="https://pay.hotmart.com/..." /></label>
+        <label>Checkout Studio (USD 49.99)<input type="url" id="own-studio" placeholder="https://pay.hotmart.com/..." /></label>
+      </div>
+      <div class="cta-row" style="margin-top:12px">
+        <button type="button" class="btn-primary" id="own-save" data-i18n="ownSave">Aplicar a botones de compra</button>
+        <span class="mono" id="own-status" style="font-size:12px;color:var(--mint)"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Cosmotheca v10.5.0 · Inner Oraculum · Offline Astronomical & Esoteric Observatory · iPhone/iPad (iOS) · Android · Windows
+  </div>
+</footer>
+
+<script>
+const I18N = {
+  es: {
+    navPricing: 'Precios', navRoi: 'Calculadora ROI', navCompare: 'Comparativa',
+    heroKicker: '✦ OFFLINE-FIRST · iPhone / iPad (iOS) · Android · Windows',
+    heroTitle: 'Tu observatorio astral, grimorio y estudio de consultas en una sola app.',
+    heroLead: 'Combina efemérides 3D en tiempo real, 6 tradiciones astrológicas, Diseño Humano (−88°), Claves Genéticas, Sinastría Bi-Wheel, 10 oráculos históricos y reportes PDF marca blanca sin suscripciones obligatorias ni servidores en la nube.',
+    dlIos: ' Instalar en iPhone / iPad (iOS)', dlApk: '⬇ Android APK', dlWin: '⬇ Windows EXE',
+    statTrad: 'Tradiciones astrológicas', statOrac: 'Oráculos históricos', statRit: 'Rituales & 233 fichas', statLang: 'Idiomas incl. zh-TW',
+    repKicker: '4 ENTREGABLES DE LUJO · PDF MARCA BLANCA',
+    repTitle: 'Reportes listos para imprimir y cobrar como consultoría premium',
+    repSub: 'Genera HTML/PDF en papel Marfil u Obsidiana con tu logotipo, firma y datos de contacto en los 6 idiomas. Sin licencia llevan un sello discreto Demo; con licencia Pro/Studio quedan 100% bajo tu marca.',
+    r1t: 'Carta Natal Maestra', r1d: 'Tríada natal, tabla planetaria, BodyGraph de Diseño Humano (−88°) y Perfil Hologenético.',
+    r2t: 'Sinastría & Compuesta', r2d: 'Doble rueda Bi-Wheel vectorial, carta compuesta de punto medio y 4 pilares de relación.',
+    r3t: 'Anuario Solar 12 Meses', r3d: 'Curva anual SVG, progresiones secundarias, brújula vocacional y 12 fechas de poder.',
+    r4t: 'Dossier de Oráculo', r4d: 'Síntesis de tirada, fase lunar exacta, pregunta del consultante y notas editoriales.',
+    priceKicker: 'LICENCIA ÚNICA · VERIFICACIÓN OFFLINE ECDSA P-256',
+    priceTitle: 'Elige tu edición de Cosmotheca',
+    priceSub: 'Empieza gratis y desbloquea la suite comercial de Inner Oraculum cuando quieras monetizar tus lecturas.',
+    t1Name: 'Gratis', t1Per: 'para siempre', t1Btn: 'Abrir / Instalar Gratis',
+    t1f1: 'Observatorio 3D y 6 tradiciones astrológicas', t1f2: 'Diseño Humano, Quiromancia y Sinastría Pro',
+    t1f3: 'Grimorio completo (16 senderos, 100 rituales, Atlas Shem & Goetia 72×5°)', t1f4: 'Reportes PDF con marca Demo',
+    t2Name: 'Pro Vitalicio', t2Per: 'pago único', t2Btn: 'Solicitar Licencia Pro',
+    t2f1: 'Todo lo incluido en Gratis', t2f2: '4 Reportes PDF limpios sin marca Demo',
+    t2f3: 'Licencia vitalicia firmada offline ECDSA P-256', t2f4: 'Funciona en iPhone/iPad (iOS) + Android + Windows',
+    t3Name: 'Studio Pro', t3Per: 'pago único', t3Btn: 'Solicitar Studio Pro',
+    t3f1: 'Todo lo de Pro + Marca Blanca total (logo & firma)', t3f2: 'CRM ilimitado de clientes + exportación CSV',
+    t3f3: 'Botón directo WhatsApp y control de tarifas', t3f4: 'Derecho comercial para vender tus reportes PDF',
+    roiKicker: 'CALCULADORA B2B', roiTitle: '¿En cuántas lecturas recuperas Studio Pro?',
+    roiSub: 'Ajusta tus clientes mensuales y tu tarifa promedio por dossier PDF o sesión.',
+    roiClientsLbl: 'Clientes al mes', roiPriceLbl: 'Tarifa promedio por lectura (USD)', roiUpsellLbl: 'Paquete anual / pareja adicional',
+    roiMoLbl: 'Ingreso mensual', roiYrLbl: 'Ingreso anual', roiBreakLbl: 'Recuperación licencia', roiRoiLbl: 'Retorno anual (ROI)',
+    cmpKicker: 'MERCADO 2026', cmpTitle: 'Comparativa frente a las apps más populares', cmpColFeat: 'Característica',
+    cmpR1: '100% Offline (iOS + Android + Windows)', cmpR2: '6 tradiciones (Védica, BaZi, Maya…)',
+    cmpR3: 'Diseño Humano + Claves Genéticas', cmpR4: 'PDF Marca Blanca + CRM + WhatsApp',
+    cmpR5: '10 Oráculos + Grimorio + Cábala & Shem/Goetia (72)', cmpR6: 'Modelo de precio',
+    faqTitle: 'Preguntas frecuentes',
+    q0: '¿Cómo instalo Cosmotheca en iPhone o iPad (iOS) sin App Store?',
+    a0: 'Abre https://nexodipa.github.io/cosmotheca-app/ directamente en Safari (no dentro de Instagram ni TikTok), toca el botón Compartir (⎋) → «Añadir a pantalla de inicio» (＋) → «Añadir». Se instala en pantalla completa con icono propio y funciona offline.',
+    q1: '¿Necesito internet para usar Cosmotheca o validar mi licencia?',
+    a1: 'No. Tras la primera carga, toda la astronomía, los 10 oráculos, el Grimorio, Diseño Humano y la verificación criptográfica ECDSA P-256 ocurren 100% dentro de tu dispositivo.',
+    q2: '¿Puedo vender los reportes PDF que genero con Studio Pro?',
+    a2: 'Sí. La licencia Studio Pro (USD 49.99 pago único) incluye uso comercial, CRM ilimitado y reportes sin marca de agua con tu propio logotipo y firma.',
+    q3: '¿Funciona en iPhone, Android y PC con Windows?',
+    a3: 'Sí. Instala la PWA en iPhone/iPad, el APK firmado en Android o el ejecutable portátil en Windows x64 y activa la misma clave en tus equipos.',
+    ownKicker: 'PANEL DEL PROPIETARIO · PERSONALIZAR ENLACES DE COMPRA',
+    ownSub: 'Configura tu número de WhatsApp (ej. 593991234567) o tu link de Hotmart / Gumroad / LemonSqueezy para que los botones de compra apunten directo a tu caja.',
+    ownSave: 'Aplicar a botones de compra',
+  },
+  en: {
+    navPricing: 'Pricing', navRoi: 'ROI Calculator', navCompare: 'Comparison',
+    heroKicker: '✦ OFFLINE-FIRST · iPhone / iPad (iOS) · Android · Windows',
+    heroTitle: 'Your astral observatory, grimoire & consultation studio in one app.',
+    heroLead: 'Combine real-time 3D ephemeris, 6 astrological traditions, Human Design (−88°), Gene Keys, Bi-Wheel Synastry, 10 historical oracles and white-label PDF reports with zero mandatory subscriptions or cloud lock-in.',
+    dlIos: ' Install on iPhone / iPad (iOS)', dlApk: '⬇ Android APK', dlWin: '⬇ Windows EXE',
+    statTrad: 'Astrology traditions', statOrac: 'Historical oracles', statRit: 'Rituals & 233 entries', statLang: 'Languages incl. zh-TW',
+    repKicker: '4 LUXURY DELIVERABLES · WHITE-LABEL PDF',
+    repTitle: 'Print-ready reports built to command premium consultation fees',
+    repSub: 'Export Ivory or Obsidian HTML/PDF dossiers with your own logo, signature and contact line across 6 languages. Unlicensed exports show a subtle Demo mark; Pro/Studio prints 100% under your brand.',
+    r1t: 'Master Natal Chart', r1d: 'Natal triad, planetary table, Human Design BodyGraph (−88°) and Hologenetic Profile.',
+    r2t: 'Synastry & Composite', r2d: 'Vector double Bi-Wheel, midpoint composite chart and 4 relationship pillars.',
+    r3t: '12-Month Solar Forecast', r3d: 'Annual SVG trend curve, secondary progressions, vocation compass and 12 power dates.',
+    r4t: 'Oracle Dossier', r4d: 'Spread synthesis, exact lunar phase, querent question and consultant guidance.',
+    priceKicker: 'ONE-TIME LICENSE · OFFLINE ECDSA P-256 VERIFICATION',
+    priceTitle: 'Choose your Cosmotheca edition',
+    priceSub: 'Start free and unlock Inner Oraculum’s commercial studio whenever you are ready to monetize readings.',
+    t1Name: 'Free', t1Per: 'forever', t1Btn: 'Open / Install Free',
+    t1f1: '3D observatory & 6 astrological traditions', t1f2: 'Human Design, Palmistry & Synastry Pro',
+    t1f3: 'Full Grimoire (16 paths, 100 rituals, 72×5° Shem & Goetia Atlas)', t1f4: 'PDF exports with subtle Demo mark',
+    t2Name: 'Pro Lifetime', t2Per: 'one-time', t2Btn: 'Get Pro License',
+    t2f1: 'Everything in Free', t2f2: 'All 4 clean PDF reports with zero Demo mark',
+    t2f3: 'Offline ECDSA P-256 signed lifetime key', t2f4: 'Runs on iPhone/iPad (iOS) + Android + Windows',
+    t3Name: 'Studio Pro', t3Per: 'one-time', t3Btn: 'Get Studio Pro',
+    t3f1: 'Everything in Pro + full White-Label logo & signature', t3f2: 'Unlimited Client CRM + CSV export',
+    t3f3: 'One-tap WhatsApp follow-up & editable fees', t3f4: 'Commercial license to sell PDF reports',
+    roiKicker: 'B2B CALCULATOR', roiTitle: 'How fast does Studio Pro pay for itself?',
+    roiSub: 'Adjust your monthly client count and average reading or PDF dossier price.',
+    roiClientsLbl: 'Clients per month', roiPriceLbl: 'Average reading fee (USD)', roiUpsellLbl: 'Couple / Annual upsell share',
+    roiMoLbl: 'Monthly revenue', roiYrLbl: 'Annual revenue', roiBreakLbl: 'License payback', roiRoiLbl: 'Annual return (ROI)',
+    cmpKicker: '2026 MARKET', cmpTitle: 'Side-by-side comparison vs leading apps', cmpColFeat: 'Feature',
+    cmpR1: '100% Offline (iOS + Android + Windows)', cmpR2: '6 traditions (Vedic, BaZi, Maya…)',
+    cmpR3: 'Human Design + Gene Keys', cmpR4: 'White-Label PDF + CRM + WhatsApp',
+    cmpR5: '10 Oracles + Grimoire + Kabbalah & Shem/Goetia (72)', cmpR6: 'Pricing model',
+    faqTitle: 'Frequently asked questions',
+    q0: 'How do I install Cosmotheca on iPhone or iPad (iOS) without the App Store?',
+    a0: 'Open https://nexodipa.github.io/cosmotheca-app/ directly in Safari (not inside Instagram or TikTok), tap Share (⎋) → «Add to Home Screen» (＋) → «Add». It launches full-screen with its own icon and works offline.',
+    q1: 'Do I need internet to use Cosmotheca or verify my license?',
+    a1: 'No. After the first load, ephemeris, all 10 oracles, the Grimoire, Human Design and ECDSA P-256 license verification all run 100% locally on your device.',
+    q2: 'Can I sell the PDF reports generated with Studio Pro?',
+    a2: 'Yes. Studio Pro (USD 49.99 one-time) grants commercial rights, unlimited CRM and watermark-free reports carrying your brand logo and signature.',
+    q3: 'Does it work on iPhone, Android and Windows PC?',
+    a3: 'Yes. Install the PWA on iPhone/iPad, the signed Android APK or the portable Windows x64 executable and activate the same key across your devices.',
+    ownKicker: 'OWNER PANEL · CUSTOMIZE CHECKOUT LINKS',
+    ownSub: 'Set your WhatsApp number (e.g. 593991234567) or Hotmart / Gumroad / LemonSqueezy checkout URLs so buy buttons route straight to your store.',
+    ownSave: 'Apply to buy buttons',
+  }
+};
+
+let lang = 'es';
+const applyLang = () => {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const k = el.getAttribute('data-i18n');
+    if (I18N[lang][k]) el.textContent = I18N[lang][k];
+  });
+  updateRoi();
+};
+document.getElementById('lang-toggle').addEventListener('click', () => {
+  lang = lang === 'es' ? 'en' : 'es';
+  applyLang();
+});
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme', cur === 'ivory' ? 'noir' : 'ivory');
+});
+
+const cEl = document.getElementById('roi-clients');
+const pEl = document.getElementById('roi-price');
+const uEl = document.getElementById('roi-upsell');
+function updateRoi() {
+  const clients = Number(cEl.value);
+  const price = Number(pEl.value);
+  const upsell = Number(uEl.value) / 100;
+  const monthly = Math.round(clients * price * (1 + upsell));
+  const annual = monthly * 12;
+  const payback = Math.max(1, Math.ceil(49.99 / Math.max(1, price)));
+  const mult = (annual / 49.99).toFixed(0);
+  document.getElementById('roi-clients-val').textContent = String(clients);
+  document.getElementById('roi-price-val').textContent = `USD ${price}`;
+  document.getElementById('roi-upsell-val').textContent = `${Math.round(upsell * 100)}%`;
+  document.getElementById('roi-mo').textContent = `USD ${monthly.toLocaleString('en-US')}`;
+  document.getElementById('roi-yr').textContent = `USD ${annual.toLocaleString('en-US')}`;
+  document.getElementById('roi-break').textContent = lang === 'es'
+    ? `${payback} ${payback === 1 ? 'lectura' : 'lecturas'}`
+    : `${payback} ${payback === 1 ? 'reading' : 'readings'}`;
+  document.getElementById('roi-mult').textContent = `${mult}x`;
+}
+[cEl, pEl, uEl].forEach((el) => el.addEventListener('input', updateRoi));
+
+const LS_KEY = 'inner_oraculum_landing_owner_v1';
+function applyOwnerLinks() {
+  let cfg = {};
+  try { cfg = JSON.parse(localStorage.getItem(LS_KEY) || '{}') || {}; } catch {}
+  if (cfg.wa) document.getElementById('own-wa').value = cfg.wa;
+  if (cfg.pro) document.getElementById('own-pro').value = cfg.pro;
+  if (cfg.studio) document.getElementById('own-studio').value = cfg.studio;
+  document.querySelectorAll('.js-buy').forEach((btn) => {
+    const tier = btn.dataset.tier;
+    const price = btn.dataset.price;
+    const direct = tier === 'PRO' ? cfg.pro : cfg.studio;
+    if (direct && /^https?:\/\//i.test(direct)) {
+      btn.href = direct;
+      btn.target = '_blank';
+      btn.rel = 'noopener noreferrer';
+    } else if (cfg.wa && String(cfg.wa).replace(/\D/g, '').length >= 7) {
+      const num = String(cfg.wa).replace(/\D/g, '');
+      const msg = lang === 'es'
+        ? `Hola Inner Oraculum, quiero adquirir Cosmotheca ${tier} (${price}).`
+        : `Hi Inner Oraculum, I would like to purchase Cosmotheca ${tier} (${price}).`;
+      btn.href = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+      btn.target = '_blank';
+      btn.rel = 'noopener noreferrer';
+    } else {
+      btn.href = '#owner';
+      btn.removeAttribute('target');
+    }
+  });
+}
+document.getElementById('own-save').addEventListener('click', () => {
+  const cfg = {
+    wa: document.getElementById('own-wa').value.trim(),
+    pro: document.getElementById('own-pro').value.trim(),
+    studio: document.getElementById('own-studio').value.trim(),
+  };
+  try { localStorage.setItem(LS_KEY, JSON.stringify(cfg)); } catch {}
+  applyOwnerLinks();
+  document.getElementById('own-status').textContent = lang === 'es' ? 'Enlaces actualizados ✓' : 'Links updated ✓';
+});
+applyOwnerLinks();
+updateRoi();
+</script>
+</body>
+</html>
